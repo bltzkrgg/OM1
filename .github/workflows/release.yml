@@ -6,7 +6,7 @@ on:
       - "docs/**"
       - "mintlify/**"
     tags:
-      - 'v*'
+      - 'v1.0.0'
 
   workflow_dispatch:
 
@@ -42,7 +42,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: openmindagi/om1
+          images: bltzkrgg/om1
           tags: |
             type=semver,pattern={{version}},prefix=v
             type=semver,pattern={{major}}.{{minor}},prefix=v
@@ -121,7 +121,7 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-
+a
       - name: Create manifest list and push
         run: |
           if [[ -z "${{ needs.build-amd64.outputs.image-digest }}" ]]; then
@@ -143,6 +143,6 @@ jobs:
 
             docker buildx imagetools create \
               --tag $tag \
-              openmindagi/om1@${{ needs.build-amd64.outputs.image-digest }} \
-              openmindagi/om1@${{ needs.build-arm64.outputs.image-digest }}
+              bltzkrgg/om1@${{ needs.build-amd64.outputs.image-digest }} \
+              bltzkrgg/om1@${{ needs.build-arm64.outputs.image-digest }}
           done
