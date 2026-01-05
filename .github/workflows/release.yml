@@ -121,7 +121,7 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-a
+          
       - name: Create manifest list and push
         run: |
           if [[ -z "${{ needs.build-amd64.outputs.image-digest }}" ]]; then
